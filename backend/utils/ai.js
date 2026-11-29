@@ -34,7 +34,7 @@ const askJSON = async ({ system, prompt, maxTokens = 6000 }) => {
   // Free tiers have rate limits, so we retry once if we hit one (HTTP 429)
   for (let attempt = 1; attempt <= 2; attempt++) {
     let res;
-    try {
+        try {
       res = await fetch(`${AI_BASE_URL}/chat/completions`, {
         method: 'POST',
         headers: {
@@ -42,8 +42,12 @@ const askJSON = async ({ system, prompt, maxTokens = 6000 }) => {
           Authorization: `Bearer ${AI_API_KEY}`,
         },
         body,
+        signal: AbortSignal.timeout(25000), // Vercel cuts proxied requests at 30s, so we stop first
       });
     } catch (err) {
+      if (err.name === 'TimeoutError') {
+        throw new AppError('The AI took too long to answer. Please try again.', 504);
+      }
       console.error('AI network error:', err.message);
       throw new AppError('Could not reach the AI service. Please try again.', 502);
     }

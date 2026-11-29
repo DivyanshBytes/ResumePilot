@@ -297,7 +297,7 @@ exports.updateApplication = asyncHandler(async (req, res) => {
     }
   }
 
-    if (req.body.coverLetter !== undefined) {
+      if (req.body.coverLetter !== undefined) {
     const letter = String(req.body.coverLetter).trim();
     if (letter.length > 10000) throw new AppError('Cover letter is too long', 400);
     application.coverLetter = letter;
