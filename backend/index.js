@@ -3,8 +3,7 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 
-dotenv.config(); 
-console.log('AI key loaded:', process.env.AI_API_KEY?.slice(0, 4), '| length:', process.env.AI_API_KEY?.length);
+dotenv.config();
 
 const connectDB = require('./config/database');
 connectDB();
