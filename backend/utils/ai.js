@@ -35,15 +35,15 @@ const askJSON = async ({ system, prompt, maxTokens = 6000 }) => {
   for (let attempt = 1; attempt <= 2; attempt++) {
     let res;
         try {
-      res = await fetch(`${AI_BASE_URL}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AI_API_KEY}`,
-        },
-        body,
-        signal: AbortSignal.timeout(25000), // Vercel cuts proxied requests at 30s, so we stop first
-      });
+          res = await fetch(`${AI_BASE_URL}/chat/completions`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${AI_API_KEY}`,
+            },
+            body,
+            signal: AbortSignal.timeout(25000), // Vercel cuts proxied requests at 30s, so we stop first
+        });
     } catch (err) {
       if (err.name === 'TimeoutError') {
         throw new AppError('The AI took too long to answer. Please try again.', 504);
