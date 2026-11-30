@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://resumepilot-3cld.onrender.com" },
+    { "source": "/api/:path*", "destination": "https://resumepilot-3cld.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
